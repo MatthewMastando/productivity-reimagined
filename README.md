@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Productivity
 
-## Getting Started
+A quiet, fast home for notes, tasks and your Google Calendar. Next.js (App Router) + Supabase.
 
-First, run the development server:
+## Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+src/
+  services/        The service layer: the only code that reads or writes data.
+    notes.ts       notes, folders, tags, backlinks, daily note, search
+    tasks.ts       tasks
+    capture.ts     quick capture inbox -> note or task
+    calendar.ts    pluggable calendar sources + time blocks
+    parse-capture.ts  "[] call dentist @tomorrow #health" parser
+  lib/             Supabase clients, getServices() for server code
+  app/             Routes. Server components and actions call getServices().
+  components/      UI only. Never touches the database.
+supabase/migrations  SQL schema with row-level security
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Rule: components and routes call `getServices()`, never Supabase directly. The MCP server (weeks 7 to 8) will wrap the same `createServices(db)`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free Supabase project. In SQL editor, run `supabase/migrations/0001_init.sql`.
+2. Google sign-in: in Google Cloud Console create an OAuth client (Web). Add the redirect URI Supabase shows under Authentication > Providers > Google, then paste the client ID and secret there.
+3. In Supabase Authentication > URL configuration, add `http://localhost:3000/auth/callback` (and your Vercel URL later).
+4. `cp .env.example .env.local` and fill in the URL and anon key.
+5. `npm install && npm run dev`
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+`npm run dev` · `npm run build` · `npm test` · `npm run typecheck` · `npm run lint`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Capture syntax
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Marker | Meaning |
+| --- | --- |
+| `[]` at the start | make it a task |
+| `#tag` | tag |
+| `@today` `@tomorrow` `@fri` `@2026-12-24` | date |
