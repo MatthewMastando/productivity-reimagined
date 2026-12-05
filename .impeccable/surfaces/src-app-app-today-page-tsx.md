@@ -21,6 +21,6 @@ STORY: Matt sees where the day stands, writes in the daily note, and plans by dr
 
 FIRST VIEWPORT: Left, a 236px quiet sidebar on the chrome. Centre, the inset panel: a 46px bar, then the daily note at a 716px measure with a 30px date title, the now card (status, next item, Start focus as the one clay button, the day as a ribbon), the editor and today's tasks. Right, a 318px schedule rail with the hour grid and unscheduled tasks. The capture island floats bottom-centre of the panel.
 
-FORM: Operate, code-led, built from the clickable prototype Matt approved. seed: none (pinned) "I like Kin" (the Kiln look, chosen from eight switchable looks in the approved prototype).
+FORM: Operate, code-led, built from the clickable prototype Matt approved. seed: none (pinned) "Okay I like this" (the clickable prototype, pinning the first surface) and "I like Kin" (the Kiln look, chosen from eight switchable looks in the approved prototype).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

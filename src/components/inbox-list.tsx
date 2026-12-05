@@ -87,7 +87,7 @@ export function InboxList({ items }: { items: Item[] }) {
           const p = parse(it);
           const on = live[cur]?.id === it.id;
           return (
-            <div key={it.id} className={`row inb${on ? " sel" : ""}${leaving.has(it.id) ? " out" : ""}`} onMouseMove={() => !on && setSel(Math.max(0, live.indexOf(it)))}>
+            <div key={it.id} className={`row inb${on ? " sel" : ""}${leaving.has(it.id) ? " out" : ""}`} onMouseMove={() => !on && setSel(Math.max(0, live.indexOf(it)))} onClick={() => !on && setSel(Math.max(0, live.indexOf(it)))}>
               <div className="top">
                 <div className="raw">
                   <Marks raw={it.raw} />
@@ -109,7 +109,7 @@ export function InboxList({ items }: { items: Item[] }) {
               </div>
               <div className="sug">
                 Looks like a {p.kind}
-                {p.date && <span className="chip due">{dueLabel(p.date, today)}</span>}
+                {p.date && <span className={`chip${p.date < today ? " over" : p.date === today ? " due" : ""}`}>{dueLabel(p.date, today)}</span>}
                 {p.tags.map((t) => (
                   <span key={t} className="tag">
                     #{t}

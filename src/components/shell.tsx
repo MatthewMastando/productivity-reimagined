@@ -151,6 +151,13 @@ export function Shell({
 
   const [palette, setPalette] = useState(false);
   const [rail, setRail] = useState(true);
+  /** Below 1080px the schedule is a panel that slides over the page. */
+  const [railOpen, setRailOpen] = useState(false);
+  useEffect(() => setRailOpen(false), [path]);
+  const toggleRail = useCallback(() => {
+    if (matchMedia("(max-width:1080px)").matches) setRailOpen((o) => !o);
+    else setRail((r) => !r);
+  }, []);
   const [fresh, setFresh] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ id: string; startedAt: number; extra: number } | null>(null);
   const [toastState, setToastState] = useState<{ msg: string; undo?: () => void; n: number } | null>(null);
@@ -376,6 +383,7 @@ export function Shell({
       }
       if (e.key === "Escape") {
         if (palette) return setPalette(false);
+        if (railOpen) return setRailOpen(false);
         if (isTyping()) return (document.activeElement as HTMLElement).blur();
         if (focus) return endFocus(false);
         return;
@@ -389,12 +397,12 @@ export function Shell({
         if (focus) endFocus(false);
         else startFocus();
       } else if (k === "d" && focus) endFocus(true);
-      else if (k === "]") setRail((r) => !r);
+      else if (k === "]") toggleRail();
       else if (k >= "1" && k <= "5") router.push(NAV[+k - 1].href);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [palette, focus, endFocus, startFocus, router]);
+  }, [palette, focus, railOpen, toggleRail, endFocus, startFocus, router]);
 
   const onCapture = useCallback(
     (raw: string, direct: boolean) => {
@@ -451,7 +459,7 @@ export function Shell({
 
   return (
     <ShellCtx.Provider value={ctx}>
-      <div className={`app${focusTask ? " focus" : ""}${rail ? "" : " norail"}`}>
+      <div className={`app${focusTask ? " focus" : ""}${rail ? "" : " norail"}${railOpen ? " railopen" : ""}`}>
         <nav className="side" aria-label="Main">
           <div className="ws">
             <i />
@@ -516,7 +524,7 @@ export function Shell({
                   <Search size={14} strokeWidth={1.6} />
                   <kbd>⌘K</kbd>
                 </button>
-                <button className="ib railbtn" onClick={() => setRail((r) => !r)} aria-label="Toggle side panel" aria-pressed={rail} title="Toggle side panel  ]">
+                <button className="ib railbtn" onClick={toggleRail} aria-label="Toggle schedule panel" title="Toggle side panel  ]">
                   <PanelRight size={16} strokeWidth={1.6} />
                 </button>
               </header>
@@ -546,8 +554,13 @@ export function Shell({
         </nav>
       </div>
       {drag && (
-        <div className="ghost" style={{ left: drag.x, top: drag.y, opacity: drag.at != null ? 0.55 : 1 }}>
-          {drag.title}
+        <div className={`ghost${drag.x > window.innerWidth - 370 ? " flip" : ""}`} style={{ left: drag.x, top: drag.y }}>
+          <b>{drag.title}</b>
+          {drag.at != null && (
+            <span className="dim">
+              {fmtHour(drag.at)} to {fmtHour(drag.at + drag.dur)}
+            </span>
+          )}
         </div>
       )}
       {palette && (
@@ -680,7 +693,7 @@ function Island({
                   {p.kind === "task" ? "Task" : "Note"}
                 </span>
                 {p.date && (
-                  <span className="chip due">
+                  <span className={`chip${p.date === today ? " due" : ""}`}>
                     <Calendar size={12} />
                     {dueLabel(p.date, today)}
                   </span>
@@ -734,13 +747,13 @@ export function HourLines() {
   );
 }
 
-export function Block({ item, fresh }: { item: DayItem; fresh?: boolean }) {
+export function Block({ item, fresh, past }: { item: DayItem; fresh?: boolean; past?: boolean }) {
   const s = Math.max(H0, item.s);
   const e = Math.min(H1, item.e);
   if (e <= s) return null;
   return (
     <div
-      className={`blk${item.taskId ? " task" : ""}${item.done ? " isdone" : ""}${fresh ? " fresh" : ""}${e - s < 0.5 ? " sm" : ""}`}
+      className={`blk${item.taskId ? " task" : ""}${item.done ? " isdone" : ""}${fresh ? " fresh" : ""}${e - s < 0.5 ? " sm" : ""}${past && !item.done ? " past" : ""}`}
       data-drag={item.taskId}
       title={`${item.title}, ${fmtHour(item.s)} to ${fmtHour(item.e)}`}
       style={{ top: (s - H0) * HH + 1, height: Math.max(20, (e - s) * HH - 2), ["--c" as string]: `var(--${item.c})` }}
@@ -758,9 +771,7 @@ export function DropSlot({ day }: { day: string }) {
   const { drop } = useShell();
   if (!drop || drop.day !== day) return null;
   return (
-    <div className="drop" style={{ top: (drop.at - H0) * HH + 1, height: drop.dur * HH - 2 }}>
-      {fmtHour(drop.at)} to {fmtHour(drop.at + drop.dur)}
-    </div>
+    <div className="drop" style={{ top: (drop.at - H0) * HH + 1, height: Math.max(20, drop.dur * HH - 2) }} />
   );
 }
 
@@ -785,7 +796,7 @@ function Rail({ fresh, unsOver, listOnly }: { fresh: string | null; unsOver: boo
         <div className="hgrid" data-day={today} style={{ height: (H1 - H0) * HH }}>
           <HourLines />
           {dayItems.map((it) => (
-            <Block key={it.key} item={it} fresh={fresh === it.taskId} />
+            <Block key={it.key} item={it} fresh={fresh === it.taskId} past={nowHour != null && it.e <= nowHour} />
           ))}
           {nowHour != null && nowHour >= H0 && nowHour <= H1 && (
             <div className="nowl" style={{ top: (nowHour - H0) * HH }}>
@@ -823,9 +834,11 @@ function Rail({ fresh, unsOver, listOnly }: { fresh: string | null; unsOver: boo
 
 /** A task line: checkbox, title, estimate, due or planned time, and a grip to drag it onto the schedule. */
 export function TaskRow({ task }: { task: TaskLite }) {
-  const { toggleTask, planned, today } = useShell();
+  const { toggleTask, planned, today, now } = useShell();
   const b = planned.get(task.id);
-  const h = b ? new Date(b.start).getHours() + new Date(b.start).getMinutes() / 60 : null;
+  const start = b ? new Date(b.start) : null;
+  const day = start ? localYmd(start) : null;
+  const over = !!b && !!now && new Date(b.end) <= now;
   return (
     <div className={`tl${task.done ? " done" : ""}`}>
       <button className="cb" onClick={() => toggleTask(task.id)} aria-label={`${task.done ? "Reopen" : "Complete"} ${task.title}`}>
@@ -835,16 +848,17 @@ export function TaskRow({ task }: { task: TaskLite }) {
       </button>
       <span className="tt">{task.title}</span>
       <span className="sp" />
-      <span className="dim" style={{ fontSize: 12 }}>
+      <span className="dim" style={{ fontSize: 12, flex: "none" }}>
         {fmtMin(task.est)}
       </span>
-      {h != null ? (
-        <span className="chip plan" suppressHydrationWarning>
+      {start && day ? (
+        <span className={`chip ${over || task.done ? "was" : "plan"}`} suppressHydrationWarning>
           <Clock size={12} />
-          {fmtHour(h)}
+          {day === today ? "" : `${dueLabel(day, today) === "Overdue" ? formatShortDate(day) : dueLabel(day, today)} `}
+          {fmtHour(start.getHours() + start.getMinutes() / 60)}
         </span>
-      ) : task.due ? (
-        <span className={`chip${task.due <= today ? " due" : ""}`}>{dueLabel(task.due, today)}</span>
+      ) : task.due && !task.done ? (
+        <span className={`chip${task.due < today ? " over" : task.due === today ? " due" : ""}`}>{dueLabel(task.due, today)}</span>
       ) : null}
       {task.done ? (
         <span className="grip" style={{ visibility: "hidden" }} />

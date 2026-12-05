@@ -37,7 +37,7 @@ export function WeekView() {
         {days.map((d) => (
           <div key={d} className={`wc${d === today ? " tod" : ""}`} data-day={d}>
             {itemsFor(d).map((it) => (
-              <Block key={it.key} item={it} />
+              <Block key={it.key} item={it} past={d < today || (d === today && nowHour != null && it.e <= nowHour)} />
             ))}
             {d === today && nowHour != null && nowHour >= H0 && nowHour <= H1 && <div className="nowl" style={{ left: 0, top: (nowHour - H0) * HH }} />}
             <DropSlot day={d} />
