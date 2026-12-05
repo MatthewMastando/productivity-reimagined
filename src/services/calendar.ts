@@ -18,12 +18,6 @@ export interface CalendarSource {
 }
 
 export function calendarService(db: Db, deps: { tasks: TasksService; sources: CalendarSource[] }) {
-  const primary = () => {
-    const s = deps.sources[0];
-    if (!s) throw new ServiceError("No calendar connected", "not_configured");
-    return s;
-  };
-
   const svc = {
     /** Events across all connected sources, sorted by start. */
     async listEvents(range: DateRange): Promise<CalendarEvent[]> {
@@ -37,19 +31,43 @@ export function calendarService(db: Db, deps: { tasks: TasksService; sources: Ca
       );
     },
 
-    /** Put a task on the calendar: creates an event in the primary source and a linked time block. */
+    /**
+     * Put a task on the calendar: a linked time block, plus an event in the
+     * primary source when a calendar is connected.
+     */
     async scheduleTask(taskId: string, start: string, end: string): Promise<TimeBlock> {
       if (new Date(end) <= new Date(start)) throw new ServiceError("End must be after start", "invalid");
       const task = await deps.tasks.get(taskId);
-      const source = primary();
-      const event = await source.createEvent({ title: task.title, start, end, description: task.notes_md || undefined });
+      const source = deps.sources[0];
+      const event = source
+        ? await source.createEvent({ title: task.title, start, end, description: task.notes_md || undefined })
+        : null;
       return unwrap(
         await db
           .from("time_blocks")
-          .insert({ task_id: taskId, source_id: source.id, external_event_id: event.id, start_at: start, end_at: end })
+          .insert({
+            task_id: taskId,
+            source_id: source?.id ?? null,
+            external_event_id: event?.id ?? null,
+            start_at: start,
+            end_at: end,
+          })
           .select("*")
           .single(),
       );
+    },
+
+    /** Schedule a task, or move its existing time block. */
+    async planTask(taskId: string, start: string, end: string): Promise<TimeBlock> {
+      const existing = unwrap(await db.from("time_blocks").select("*").eq("task_id", taskId).limit(1));
+      if (existing[0]) return svc.moveTimeBlock(existing[0].id, start, end);
+      return svc.scheduleTask(taskId, start, end);
+    },
+
+    /** Remove every time block for a task. */
+    async unplanTask(taskId: string): Promise<void> {
+      const rows = unwrap(await db.from("time_blocks").select("id").eq("task_id", taskId));
+      for (const r of rows) await svc.unscheduleTimeBlock(r.id);
     },
 
     async moveTimeBlock(id: string, start: string, end: string): Promise<TimeBlock> {

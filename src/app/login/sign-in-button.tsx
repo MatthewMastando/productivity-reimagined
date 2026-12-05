@@ -17,7 +17,7 @@ export function SignInButton() {
     <button
       onClick={signIn}
       disabled={loading}
-      className="flex h-9 w-full items-center justify-center gap-2 rounded-md border border-border bg-elevated text-[13px] font-medium transition-colors hover:bg-hover disabled:opacity-60"
+      className="flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-border bg-elevated text-[14px] font-medium transition-colors hover:bg-hover disabled:opacity-60"
     >
       <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
         <path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.2-4.7 3.2-8z" />

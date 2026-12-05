@@ -1,4 +1,5 @@
 import { type Db, unwrap, nowIso, ServiceError } from "./db";
+import { dateInTz, parts } from "@/lib/dates";
 import { parseCapture } from "./parse-capture";
 import type { NotesService } from "./notes";
 import type { TasksService } from "./tasks";
@@ -25,10 +26,12 @@ export function captureService(db: Db, deps: { notes: NotesService; tasks: Tasks
     },
 
     /** Turn an inbox item into a note or task. `as` overrides the parsed kind. */
-    async process(id: string, as?: "note" | "task"): Promise<{ note?: Note; task?: Task }> {
+    async process(id: string, as?: "note" | "task", opts: { tz?: string } = {}): Promise<{ note?: Note; task?: Task }> {
       const item = unwrap(await db.from("inbox_items").select("*").eq("id", id).single());
       if (item.processed_at) throw new ServiceError("Already processed", "invalid");
-      const parsed = parseCapture(item.raw_text, new Date(item.captured_at));
+      // "@today" means the day it was captured, in the user's time zone.
+      const captured = new Date(item.captured_at);
+      const parsed = parseCapture(item.raw_text, opts.tz ? parts(dateInTz(captured, opts.tz)) : captured);
       const kind = as ?? parsed.kind;
 
       if (kind === "task") {

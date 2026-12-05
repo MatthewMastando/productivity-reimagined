@@ -30,6 +30,16 @@ export function notesService(db: Db) {
       return [...unwrap(byTitle), ...unwrap(byText)].filter((n) => !seen.has(n.id) && seen.add(n.id)).slice(0, limit);
     },
 
+    /** Exact title match, case-insensitive. Used to resolve [[Title]] links. */
+    async findByTitle(title: string): Promise<NoteSummary | null> {
+      const pattern = title.trim().replace(/[\\%_]/g, "\\$&");
+      if (!pattern) return null;
+      const rows = unwrap(
+        await db.from("notes").select(SUMMARY).is("deleted_at", null).ilike("title", pattern).order("updated_at", { ascending: false }).limit(1),
+      );
+      return rows[0] ?? null;
+    },
+
     async get(id: string): Promise<Note> {
       return unwrap(await db.from("notes").select("*").eq("id", id).is("deleted_at", null).single());
     },
@@ -93,9 +103,14 @@ export function notesService(db: Db) {
         await db.from("notes").select("*").eq("is_daily", true).eq("daily_date", date).is("deleted_at", null).limit(1),
       );
       if (existing[0]) return existing[0];
-      return unwrap(
-        await db.from("notes").insert({ title: date, is_daily: true, daily_date: date }).select("*").single(),
+      const created = await db.from("notes").insert({ title: date, is_daily: true, daily_date: date }).select("*").single();
+      if (!created.error) return created.data;
+      // Two requests can race to create the same day; the unique index lets one win, so read it back.
+      const again = unwrap(
+        await db.from("notes").select("*").eq("is_daily", true).eq("daily_date", date).is("deleted_at", null).limit(1),
       );
+      if (again[0]) return again[0];
+      return unwrap(created);
     },
 
     /** Replace a note's tags with the given names (created as needed). */

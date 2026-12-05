@@ -2,11 +2,13 @@ import { SignInButton } from "./sign-in-button";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4">
+    <main className="flex min-h-dvh items-center justify-center bg-bg px-4">
       <div className="w-full max-w-[320px] text-center">
-        <div className="mx-auto mb-6 size-9 rounded-lg bg-accent" />
-        <h1 className="text-[17px] font-semibold tracking-tight">Welcome back</h1>
-        <p className="mt-1 text-[13px] text-muted">Notes, tasks and calendar in one place.</p>
+        <div className="mx-auto mb-6 grid size-10 place-items-center rounded-[12px] bg-fg">
+          <div className="size-4 rounded-[5px] bg-accent" />
+        </div>
+        <h1 className="text-[20px] font-semibold tracking-tight">Productivity</h1>
+        <p className="mt-1 text-[14px] text-muted">Notes, tasks and calendar in one quiet place.</p>
         <div className="mt-8">
           <SignInButton />
         </div>

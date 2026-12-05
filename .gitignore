@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable working files (briefs and design.json are kept)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/reference/
+.impeccable/questions/
