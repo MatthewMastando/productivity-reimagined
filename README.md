@@ -24,7 +24,7 @@ Rule: components and routes call `getServices()`, never Supabase directly. The M
 
 1. Create a free Supabase project. In SQL editor, run `supabase/migrations/0001_init.sql`.
 2. Google sign-in: in Google Cloud Console create an OAuth client (Web). Add the redirect URI Supabase shows under Authentication > Providers > Google, then paste the client ID and secret there.
-3. In Supabase Authentication > URL configuration, add `http://localhost:3000/auth/callback` (and your Vercel URL later).
+3. In Supabase Authentication > URL configuration, add `http://localhost:3000/auth/callback` and `https://productivity-reimagined.vercel.app/auth/callback` to Redirect URLs.
 4. `cp .env.example .env.local` and fill in the URL and anon key.
 5. `npm install && npm run dev`
 
