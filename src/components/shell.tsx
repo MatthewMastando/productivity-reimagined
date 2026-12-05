@@ -63,7 +63,7 @@ export type ShellData = {
   tags: { name: string; noteIds: string[] }[];
 };
 /** One thing on a day's schedule, in local hours. */
-export type DayItem = { key: string; title: string; s: number; e: number; c: string; taskId?: string; done?: boolean };
+export type DayItem = { key: string; title: string; s: number; e: number; c: string; taskId?: string; done?: boolean; col?: number; cols?: number };
 
 type Ctx = {
   today: string;
@@ -101,6 +101,27 @@ const hourOf = (iso: string) => {
   return d.getHours() + d.getMinutes() / 60;
 };
 const NONE: DayItem[] = [];
+
+/** Sorts a day and gives items that overlap in time their own columns. */
+function sideBySide(list: DayItem[]) {
+  list.sort((a, b) => a.s - b.s || b.e - a.e);
+  let group: DayItem[] = [];
+  let ends: number[] = [];
+  const close = () => group.forEach((it) => (it.cols = ends.length));
+  for (const it of list) {
+    if (group.length && it.s >= Math.max(...ends)) {
+      close();
+      group = [];
+      ends = [];
+    }
+    let col = ends.findIndex((e) => e <= it.s);
+    if (col < 0) col = ends.length;
+    ends[col] = Math.max(it.e, it.s + 0.4);
+    it.col = col;
+    group.push(it);
+  }
+  close();
+}
 const localYmd = (d: Date) => dateInTz(d, Intl.DateTimeFormat().resolvedOptions().timeZone);
 
 const NAV = [
@@ -197,7 +218,7 @@ export function Shell({
       const t = byId.get(b.taskId);
       if (t) add(b.start, { key: b.id, title: t.title, ...span(b.start, b.end), c: "accent", taskId: t.id, done: t.done });
     }
-    for (const list of m.values()) list.sort((a, b) => a.s - b.s);
+    for (const list of m.values()) sideBySide(list);
     return m;
   }, [now, tasks, blocks, data.events]);
   const itemsFor = useCallback((day: string) => byDay.get(day) ?? NONE, [byDay]);
@@ -756,7 +777,7 @@ export function Block({ item, fresh, past }: { item: DayItem; fresh?: boolean; p
       className={`blk${item.taskId ? " task" : ""}${item.done ? " isdone" : ""}${fresh ? " fresh" : ""}${e - s < 0.5 ? " sm" : ""}${past && !item.done ? " past" : ""}`}
       data-drag={item.taskId}
       title={`${item.title}, ${fmtHour(item.s)} to ${fmtHour(item.e)}`}
-      style={{ top: (s - H0) * HH + 1, height: Math.max(20, (e - s) * HH - 2), ["--c" as string]: `var(--${item.c})` }}
+      style={{ top: (s - H0) * HH + 1, height: Math.max(20, (e - s) * HH - 2), ["--c" as string]: `var(--${item.c})`, ["--col" as string]: item.col ?? 0, ["--cols" as string]: item.cols ?? 1 }}
     >
       <b>{item.title}</b>
       <span>

@@ -195,7 +195,7 @@ kbd{font:500 11px var(--mono);color:var(--fg3);border:1px solid var(--line2);bor
 .hr:first-child{border-color:transparent}
 .hr i{position:absolute;left:58px;right:0;top:0;height:0}
 .hgrid .hr{left:58px}.hgrid .hr span{left:-58px}
-.blk{position:absolute;left:62px;right:10px;border-radius:calc(7px*var(--rs));padding:3px 8px;font-size:12px;line-height:17px;overflow:hidden;display:flex;flex-wrap:wrap;column-gap:8px;align-content:flex-start;
+.blk{--l:62px;--r:10px;position:absolute;left:calc(var(--l) + (100% - var(--l) - var(--r))*var(--col,0)/var(--cols,1));width:calc((100% - var(--l) - var(--r))/var(--cols,1) - (var(--cols,1) - 1)*2px);border-radius:calc(7px*var(--rs));padding:3px 8px;font-size:12px;line-height:17px;overflow:hidden;display:flex;flex-wrap:wrap;column-gap:8px;align-content:flex-start;
   background:color-mix(in srgb,var(--c) 15%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);color:color-mix(in srgb,var(--c) 62%,var(--fg));transition:top .25s var(--ease),height .25s var(--ease),box-shadow .15s}
 .blk b{font-weight:500;color:color-mix(in srgb,var(--c) 35%,var(--fg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .blk span{font-size:12px;white-space:nowrap}
@@ -223,7 +223,7 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none} body.dr
 .wh div{padding:10px 10px 8px;color:var(--fg3);font-size:12px} .wh b{color:var(--fg);font-weight:500;margin-left:4px}
 .wh .tod b{background:var(--now);color:var(--accent-ink);border-radius:calc(6px*var(--rs));padding:1px 6px}
 .wb{display:grid;grid-template-columns:58px repeat(7,1fr);position:relative;margin-top:12px}
-.wc{position:relative;border-left:1px solid var(--line)} .wc .blk{left:3px;right:4px}
+.wc{position:relative;border-left:1px solid var(--line)} .wc .blk{--l:3px;--r:4px}
 .wc.tod{background:color-mix(in srgb,var(--fg) 2.2%,transparent)}
 .wlines{position:absolute;inset:0;pointer-events:none}.wlines .hr{left:58px}.wlines .hr span{left:-58px}
 /* island */
