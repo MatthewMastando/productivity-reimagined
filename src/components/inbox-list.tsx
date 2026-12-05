@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { fileInboxAction } from "@/app/(app)/actions";
 import { dueLabel, parts, relTime } from "@/lib/dates";
 import { parseCapture } from "@/services/parse-capture";
@@ -30,8 +30,7 @@ function Marks({ raw }: { raw: string }) {
 }
 
 export function InboxList({ items }: { items: Item[] }) {
-  const { today, now, toast, bumpInbox } = useShell();
-  const [, startTransition] = useTransition();
+  const { today, now, toast, bumpInbox, act } = useShell();
   const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set());
   const [gone, setGone] = useState<ReadonlySet<string>>(new Set());
   const [sel, setSel] = useState(0);
@@ -46,10 +45,18 @@ export function InboxList({ items }: { items: Item[] }) {
       setLeaving((s) => new Set(s).add(item.id));
       setTimeout(() => setGone((s) => new Set(s).add(item.id)), 280);
       bumpInbox(-1);
-      startTransition(() => fileInboxAction(item.id, kind));
+      const without = (set: ReadonlySet<string>) => new Set([...set].filter((id) => id !== item.id));
+      act(
+        () => fileInboxAction(item.id, kind),
+        () => {
+          setLeaving(without);
+          setGone(without);
+          bumpInbox(1);
+        },
+      );
       toast(kind === "discard" ? "Discarded" : kind === "task" ? "Filed as a task" : "Filed as a note");
     },
-    [bumpInbox, toast],
+    [bumpInbox, toast, act],
   );
 
   useEffect(() => {

@@ -1,0 +1,851 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T03:40:57+00:00",
+  "title": "Design System: Productivity",
+  "extensions": {
+    "colorMeta": {
+      "chrome": {
+        "role": "neutral",
+        "displayName": "Chrome",
+        "canonical": "#13100e",
+        "oklch": "oklch(17.6% 0.006 56)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 56)",
+          "oklch(26.4% 0.004 56)",
+          "oklch(37.9% 0.005 56)",
+          "oklch(49.3% 0.006 56)",
+          "oklch(60.7% 0.006 56)",
+          "oklch(72.1% 0.005 56)",
+          "oklch(83.6% 0.005 56)",
+          "oklch(95.0% 0.004 56)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#1b1714",
+        "oklch": "oklch(20.8% 0.009 59)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 59)",
+          "oklch(26.4% 0.005 59)",
+          "oklch(37.9% 0.006 59)",
+          "oklch(49.3% 0.008 59)",
+          "oklch(60.7% 0.009 59)",
+          "oklch(72.1% 0.007 59)",
+          "oklch(83.6% 0.006 59)",
+          "oklch(95.0% 0.005 59)"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Raise",
+        "canonical": "#241f1b",
+        "oklch": "oklch(24.4% 0.011 61)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 61)",
+          "oklch(26.4% 0.006 61)",
+          "oklch(37.9% 0.008 61)",
+          "oklch(49.3% 0.009 61)",
+          "oklch(60.7% 0.011 61)",
+          "oklch(72.1% 0.009 61)",
+          "oklch(83.6% 0.008 61)",
+          "oklch(95.0% 0.006 61)"
+        ]
+      },
+      "raise2": {
+        "role": "neutral",
+        "displayName": "Raise 2",
+        "canonical": "#2e2822",
+        "oklch": "oklch(28.1% 0.014 67)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 67)",
+          "oklch(26.4% 0.008 67)",
+          "oklch(37.9% 0.010 67)",
+          "oklch(49.3% 0.012 67)",
+          "oklch(60.7% 0.014 67)",
+          "oklch(72.1% 0.012 67)",
+          "oklch(83.6% 0.010 67)",
+          "oklch(95.0% 0.008 67)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255,235,210,.075)",
+        "oklch": "oklch(95.0% 0.039 73)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 73)",
+          "oklch(26.4% 0.023 73)",
+          "oklch(37.9% 0.029 73)",
+          "oklch(49.3% 0.034 73)",
+          "oklch(60.7% 0.039 73)",
+          "oklch(72.1% 0.033 73)",
+          "oklch(83.6% 0.028 73)",
+          "oklch(95.0% 0.022 73)"
+        ]
+      },
+      "line2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(255,235,210,.15)",
+        "oklch": "oklch(95.0% 0.039 73)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 73)",
+          "oklch(26.4% 0.023 73)",
+          "oklch(37.9% 0.029 73)",
+          "oklch(49.3% 0.034 73)",
+          "oklch(60.7% 0.039 73)",
+          "oklch(72.1% 0.033 73)",
+          "oklch(83.6% 0.028 73)",
+          "oklch(95.0% 0.022 73)"
+        ]
+      },
+      "island": {
+        "role": "neutral",
+        "displayName": "Island Glass",
+        "canonical": "rgba(38,32,27,.8)",
+        "oklch": "oklch(24.9% 0.013 62)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 62)",
+          "oklch(26.4% 0.008 62)",
+          "oklch(37.9% 0.009 62)",
+          "oklch(49.3% 0.011 62)",
+          "oklch(60.7% 0.013 62)",
+          "oklch(72.1% 0.011 62)",
+          "oklch(83.6% 0.009 62)",
+          "oklch(95.0% 0.007 62)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f4ece3",
+        "oklch": "oklch(94.7% 0.015 71)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 71)",
+          "oklch(26.4% 0.009 71)",
+          "oklch(37.9% 0.011 71)",
+          "oklch(49.3% 0.013 71)",
+          "oklch(60.7% 0.015 71)",
+          "oklch(72.1% 0.013 71)",
+          "oklch(83.6% 0.010 71)",
+          "oklch(95.0% 0.008 71)"
+        ]
+      },
+      "fg2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#b8aa9b",
+        "oklch": "oklch(74.6% 0.027 69)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 69)",
+          "oklch(26.4% 0.015 69)",
+          "oklch(37.9% 0.019 69)",
+          "oklch(49.3% 0.023 69)",
+          "oklch(60.7% 0.026 69)",
+          "oklch(72.1% 0.023 69)",
+          "oklch(83.6% 0.019 69)",
+          "oklch(95.0% 0.015 69)"
+        ]
+      },
+      "fg3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#9a8d7e",
+        "oklch": "oklch(65.1% 0.027 71)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 71)",
+          "oklch(26.4% 0.016 71)",
+          "oklch(37.9% 0.019 71)",
+          "oklch(49.3% 0.023 71)",
+          "oklch(60.7% 0.027 71)",
+          "oklch(72.1% 0.023 71)",
+          "oklch(83.6% 0.019 71)",
+          "oklch(95.0% 0.015 71)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Clay",
+        "canonical": "#eba05a",
+        "oklch": "oklch(76.6% 0.124 62)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 62)",
+          "oklch(26.4% 0.072 62)",
+          "oklch(37.9% 0.090 62)",
+          "oklch(49.3% 0.108 62)",
+          "oklch(60.7% 0.123 62)",
+          "oklch(72.1% 0.105 62)",
+          "oklch(83.6% 0.088 62)",
+          "oklch(95.0% 0.070 62)"
+        ]
+      },
+      "accent-ink": {
+        "role": "neutral",
+        "displayName": "Clay Ink",
+        "canonical": "#21140a",
+        "oklch": "oklch(20.6% 0.028 58)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 58)",
+          "oklch(26.4% 0.016 58)",
+          "oklch(37.9% 0.020 58)",
+          "oklch(49.3% 0.024 58)",
+          "oklch(60.7% 0.028 58)",
+          "oklch(72.1% 0.024 58)",
+          "oklch(83.6% 0.020 58)",
+          "oklch(95.0% 0.016 58)"
+        ]
+      },
+      "now": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "canonical": "#ff7a59",
+        "oklch": "oklch(72.9% 0.170 35)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.074 35)",
+          "oklch(26.4% 0.098 35)",
+          "oklch(37.9% 0.123 35)",
+          "oklch(49.3% 0.147 35)",
+          "oklch(60.7% 0.168 35)",
+          "oklch(72.1% 0.144 35)",
+          "oklch(83.6% 0.120 35)",
+          "oklch(95.0% 0.095 35)"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Dusty Blue",
+        "canonical": "#8fb8d9",
+        "oklch": "oklch(76.5% 0.065 243)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 243)",
+          "oklch(26.4% 0.038 243)",
+          "oklch(37.9% 0.047 243)",
+          "oklch(49.3% 0.056 243)",
+          "oklch(60.7% 0.064 243)",
+          "oklch(72.1% 0.055 243)",
+          "oklch(83.6% 0.046 243)",
+          "oklch(95.0% 0.036 243)"
+        ]
+      },
+      "mint": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "#a3c08f",
+        "oklch": "oklch(77.3% 0.075 133)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.033 133)",
+          "oklch(26.4% 0.043 133)",
+          "oklch(37.9% 0.054 133)",
+          "oklch(49.3% 0.065 133)",
+          "oklch(60.7% 0.074 133)",
+          "oklch(72.1% 0.063 133)",
+          "oklch(83.6% 0.053 133)",
+          "oklch(95.0% 0.042 133)"
+        ]
+      },
+      "rose": {
+        "role": "tertiary",
+        "displayName": "Rose",
+        "canonical": "#dd8f8f",
+        "oklch": "oklch(72.9% 0.095 20)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.042 20)",
+          "oklch(26.4% 0.055 20)",
+          "oklch(37.9% 0.069 20)",
+          "oklch(49.3% 0.082 20)",
+          "oklch(60.7% 0.094 20)",
+          "oklch(72.1% 0.081 20)",
+          "oklch(83.6% 0.067 20)",
+          "oklch(95.0% 0.054 20)"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Amber",
+        "canonical": "#e9c46a",
+        "oklch": "oklch(83.4% 0.117 87)",
+        "theme": "dark",
+        "tonalRamp": [
+          "oklch(15.0% 0.051 87)",
+          "oklch(26.4% 0.068 87)",
+          "oklch(37.9% 0.085 87)",
+          "oklch(49.3% 0.101 87)",
+          "oklch(60.7% 0.116 87)",
+          "oklch(72.1% 0.099 87)",
+          "oklch(83.6% 0.083 87)",
+          "oklch(95.0% 0.066 87)"
+        ]
+      },
+      "chrome-light": {
+        "role": "neutral",
+        "displayName": "Chrome (light)",
+        "canonical": "#efe9e2",
+        "oklch": "oklch(93.7% 0.011 72)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 72)",
+          "oklch(26.4% 0.007 72)",
+          "oklch(37.9% 0.008 72)",
+          "oklch(49.3% 0.010 72)",
+          "oklch(60.7% 0.011 72)",
+          "oklch(72.1% 0.010 72)",
+          "oklch(83.6% 0.008 72)",
+          "oklch(95.0% 0.006 72)"
+        ]
+      },
+      "panel-light": {
+        "role": "neutral",
+        "displayName": "Panel (light)",
+        "canonical": "#fbf8f4",
+        "oklch": "oklch(98.0% 0.006 75)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 75)",
+          "oklch(26.4% 0.004 75)",
+          "oklch(37.9% 0.004 75)",
+          "oklch(49.3% 0.005 75)",
+          "oklch(60.7% 0.006 75)",
+          "oklch(72.1% 0.005 75)",
+          "oklch(83.6% 0.004 75)",
+          "oklch(95.0% 0.003 75)"
+        ]
+      },
+      "raise-light": {
+        "role": "neutral",
+        "displayName": "Raise (light)",
+        "canonical": "#f3ede6",
+        "oklch": "oklch(94.9% 0.011 72)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 72)",
+          "oklch(26.4% 0.007 72)",
+          "oklch(37.9% 0.008 72)",
+          "oklch(49.3% 0.010 72)",
+          "oklch(60.7% 0.011 72)",
+          "oklch(72.1% 0.010 72)",
+          "oklch(83.6% 0.008 72)",
+          "oklch(95.0% 0.006 72)"
+        ]
+      },
+      "raise2-light": {
+        "role": "neutral",
+        "displayName": "Raise 2 (light)",
+        "canonical": "#e9e1d7",
+        "oklch": "oklch(91.3% 0.016 74)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 74)",
+          "oklch(26.4% 0.009 74)",
+          "oklch(37.9% 0.012 74)",
+          "oklch(49.3% 0.014 74)",
+          "oklch(60.7% 0.016 74)",
+          "oklch(72.1% 0.014 74)",
+          "oklch(83.6% 0.011 74)",
+          "oklch(95.0% 0.009 74)"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Hairline (light)",
+        "canonical": "rgba(70,45,20,.09)",
+        "oklch": "oklch(32.2% 0.053 64)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 64)",
+          "oklch(26.4% 0.031 64)",
+          "oklch(37.9% 0.038 64)",
+          "oklch(49.3% 0.046 64)",
+          "oklch(60.7% 0.052 64)",
+          "oklch(72.1% 0.045 64)",
+          "oklch(83.6% 0.037 64)",
+          "oklch(95.0% 0.030 64)"
+        ]
+      },
+      "line2-light": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (light)",
+        "canonical": "rgba(70,45,20,.19)",
+        "oklch": "oklch(32.2% 0.053 64)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 64)",
+          "oklch(26.4% 0.031 64)",
+          "oklch(37.9% 0.038 64)",
+          "oklch(49.3% 0.046 64)",
+          "oklch(60.7% 0.052 64)",
+          "oklch(72.1% 0.045 64)",
+          "oklch(83.6% 0.037 64)",
+          "oklch(95.0% 0.030 64)"
+        ]
+      },
+      "island-light": {
+        "role": "neutral",
+        "displayName": "Island Glass (light)",
+        "canonical": "rgba(251,248,244,.86)",
+        "oklch": "oklch(98.0% 0.006 75)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 75)",
+          "oklch(26.4% 0.004 75)",
+          "oklch(37.9% 0.004 75)",
+          "oklch(49.3% 0.005 75)",
+          "oklch(60.7% 0.006 75)",
+          "oklch(72.1% 0.005 75)",
+          "oklch(83.6% 0.004 75)",
+          "oklch(95.0% 0.003 75)"
+        ]
+      },
+      "fg-light": {
+        "role": "neutral",
+        "displayName": "Ink (light)",
+        "canonical": "#241b14",
+        "oklch": "oklch(23.1% 0.019 60)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 60)",
+          "oklch(26.4% 0.011 60)",
+          "oklch(37.9% 0.014 60)",
+          "oklch(49.3% 0.017 60)",
+          "oklch(60.7% 0.019 60)",
+          "oklch(72.1% 0.016 60)",
+          "oklch(83.6% 0.014 60)",
+          "oklch(95.0% 0.011 60)"
+        ]
+      },
+      "fg2-light": {
+        "role": "neutral",
+        "displayName": "Ink 2 (light)",
+        "canonical": "#665749",
+        "oklch": "oklch(46.7% 0.029 65)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 65)",
+          "oklch(26.4% 0.017 65)",
+          "oklch(37.9% 0.021 65)",
+          "oklch(49.3% 0.025 65)",
+          "oklch(60.7% 0.029 65)",
+          "oklch(72.1% 0.025 65)",
+          "oklch(83.6% 0.021 65)",
+          "oklch(95.0% 0.017 65)"
+        ]
+      },
+      "fg3-light": {
+        "role": "neutral",
+        "displayName": "Ink 3 (light)",
+        "canonical": "#70645a",
+        "oklch": "oklch(51.2% 0.022 62)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 62)",
+          "oklch(26.4% 0.013 62)",
+          "oklch(37.9% 0.016 62)",
+          "oklch(49.3% 0.019 62)",
+          "oklch(60.7% 0.022 62)",
+          "oklch(72.1% 0.018 62)",
+          "oklch(83.6% 0.015 62)",
+          "oklch(95.0% 0.012 62)"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Clay (light)",
+        "canonical": "#a35218",
+        "oklch": "oklch(52.9% 0.126 51)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 51)",
+          "oklch(26.4% 0.073 51)",
+          "oklch(37.9% 0.091 51)",
+          "oklch(49.3% 0.109 51)",
+          "oklch(60.7% 0.125 51)",
+          "oklch(72.1% 0.107 51)",
+          "oklch(83.6% 0.089 51)",
+          "oklch(95.0% 0.071 51)"
+        ]
+      },
+      "accent-ink-light": {
+        "role": "neutral",
+        "displayName": "Clay Ink (light)",
+        "canonical": "#fff8f0",
+        "oklch": "oklch(98.2% 0.013 71)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 71)",
+          "oklch(26.4% 0.008 71)",
+          "oklch(37.9% 0.009 71)",
+          "oklch(49.3% 0.011 71)",
+          "oklch(60.7% 0.013 71)",
+          "oklch(72.1% 0.011 71)",
+          "oklch(83.6% 0.009 71)",
+          "oklch(95.0% 0.007 71)"
+        ]
+      },
+      "now-light": {
+        "role": "secondary",
+        "displayName": "Coral (light)",
+        "canonical": "#c93f24",
+        "oklch": "oklch(56.4% 0.179 33)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.078 33)",
+          "oklch(26.4% 0.104 33)",
+          "oklch(37.9% 0.130 33)",
+          "oklch(49.3% 0.155 33)",
+          "oklch(60.7% 0.178 33)",
+          "oklch(72.1% 0.152 33)",
+          "oklch(83.6% 0.126 33)",
+          "oklch(95.0% 0.101 33)"
+        ]
+      },
+      "sky-light": {
+        "role": "tertiary",
+        "displayName": "Dusty Blue (light)",
+        "canonical": "#3b78a8",
+        "oklch": "oklch(55.4% 0.098 245)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.043 245)",
+          "oklch(26.4% 0.057 245)",
+          "oklch(37.9% 0.071 245)",
+          "oklch(49.3% 0.085 245)",
+          "oklch(60.7% 0.097 245)",
+          "oklch(72.1% 0.083 245)",
+          "oklch(83.6% 0.069 245)",
+          "oklch(95.0% 0.055 245)"
+        ]
+      },
+      "mint-light": {
+        "role": "tertiary",
+        "displayName": "Sage (light)",
+        "canonical": "#557f3f",
+        "oklch": "oklch(55.0% 0.104 136)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 136)",
+          "oklch(26.4% 0.060 136)",
+          "oklch(37.9% 0.075 136)",
+          "oklch(49.3% 0.090 136)",
+          "oklch(60.7% 0.103 136)",
+          "oklch(72.1% 0.088 136)",
+          "oklch(83.6% 0.073 136)",
+          "oklch(95.0% 0.058 136)"
+        ]
+      },
+      "rose-light": {
+        "role": "tertiary",
+        "displayName": "Rose (light)",
+        "canonical": "#b25555",
+        "oklch": "oklch(56.4% 0.122 22)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.053 22)",
+          "oklch(26.4% 0.071 22)",
+          "oklch(37.9% 0.088 22)",
+          "oklch(49.3% 0.105 22)",
+          "oklch(60.7% 0.120 22)",
+          "oklch(72.1% 0.103 22)",
+          "oklch(83.6% 0.086 22)",
+          "oklch(95.0% 0.068 22)"
+        ]
+      },
+      "amber-light": {
+        "role": "tertiary",
+        "displayName": "Amber (light)",
+        "canonical": "#8f6606",
+        "oklch": "oklch(53.9% 0.110 80)",
+        "theme": "light",
+        "tonalRamp": [
+          "oklch(15.0% 0.048 80)",
+          "oklch(26.4% 0.064 80)",
+          "oklch(37.9% 0.079 80)",
+          "oklch(49.3% 0.095 80)",
+          "oklch(60.7% 0.109 80)",
+          "oklch(72.1% 0.093 80)",
+          "oklch(83.6% 0.077 80)",
+          "oklch(95.0% 0.062 80)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page or note title, one per view. 25px below 820px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "First-level heading inside a note; product name on sign-in."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings and second-level note headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Note text, task titles, captured text, capture input. Paragraphs capped at 66ch."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Base size for navigation, bars, rows and menus. 500 for interactive labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, pills, chips, tags, group labels, counts, metadata."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Hour labels and phone tab labels."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Key caps at 11px; focus timer and inline code at 13.5px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 24px 60px -20px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.3)",
+        "purpose": "Dark theme. Capture island, command palette, hover preview, toast, drag chip, rail drawer."
+      },
+      {
+        "name": "float-light",
+        "value": "0 24px 60px -24px rgba(70,45,20,.32), 0 2px 6px rgba(70,45,20,.07)",
+        "purpose": "Light theme value of float."
+      },
+      {
+        "name": "panel-seat",
+        "value": "0 1px 0 rgba(255,255,255,.02) inset, 0 8px 30px -12px rgba(0,0,0,.25)",
+        "purpose": "The inset panel only."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent)",
+        "purpose": "Added to float on the capture island while focused."
+      },
+      {
+        "name": "block-lift",
+        "value": "0 6px 16px -8px color-mix(in srgb, var(--c) 60%, transparent)",
+        "purpose": "Draggable task block on hover, in the block's own hue."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,.8,.2,1)",
+        "purpose": "The single easing curve for entrances, layout and the island."
+      },
+      {
+        "name": "duration-state",
+        "value": "120ms to 150ms",
+        "purpose": "Hover, press and colour changes."
+      },
+      {
+        "name": "duration-enter",
+        "value": "200ms to 280ms",
+        "purpose": "View enter, palette, island expansion, row exit, checkmark draw."
+      },
+      {
+        "name": "duration-layout",
+        "value": "500ms",
+        "purpose": "Sidebar and rail collapsing for focus mode."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "Applied to everything under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail-drawer",
+        "value": "1080px"
+      },
+      {
+        "name": "phone",
+        "value": "820px"
+      }
+    ],
+    "radiusScale": {
+      "multiplier": 1.15,
+      "note": "Every radius is calc(base * var(--rs)). Rounded tokens in DESIGN.md are the computed values."
+    },
+    "themes": {
+      "default": "dark",
+      "light": "prefers-color-scheme: light, or :root[data-theme=\"light\"]",
+      "note": "Tokens suffixed -light are the light value of the same CSS custom property."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one clay action in a view, with its key cap.",
+      "html": "<button class=\"ds-btn-pri\">Start focus <span class=\"ds-btn-pri-kbd\">F</span></button>",
+      "css": ".ds-btn-pri{height:28px;padding:0 10px;border-radius:calc(8px*var(--rs));border:1px solid transparent;font:500 12px var(--sans);display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-ink);white-space:nowrap;cursor:pointer}.ds-btn-pri:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}.ds-btn-pri:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:1px}.ds-btn-pri-kbd{font:500 11px var(--mono);color:inherit;opacity:.7;border:1px solid color-mix(in srgb,var(--accent-ink) 30%,transparent);border-radius:calc(5px*var(--rs));min-width:18px;height:18px;padding:0 4px;display:inline-grid;place-items:center}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action. Panel fill with a strong hairline.",
+      "html": "<button class=\"ds-btn\">Note <span class=\"ds-kbd\">N</span></button>",
+      "css": ".ds-btn{height:28px;padding:0 10px;border-radius:calc(8px*var(--rs));border:1px solid var(--line2);font:500 12px var(--sans);display:inline-flex;align-items:center;gap:7px;color:var(--fg2);background:var(--panel);white-space:nowrap;cursor:pointer}.ds-btn:hover{color:var(--fg);background:var(--raise2)}.ds-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:1px}.ds-btn:disabled{opacity:.6;cursor:default}.ds-kbd{font:500 11px var(--mono);color:var(--fg3);border:1px solid var(--line2);border-radius:calc(5px*var(--rs));min-width:18px;height:18px;padding:0 4px;display:inline-grid;place-items:center}"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Navigation rows on the chrome with an ink wash for hover and active.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nv ds-nv-on\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4\"/></svg>Today</a><a class=\"ds-nv\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z\"/></svg>Inbox<em>4</em></a></nav>",
+      "css": ".ds-nav{width:216px;padding:10px;background:var(--chrome);display:flex;flex-direction:column;gap:1px}.ds-nv{display:flex;align-items:center;gap:10px;height:30px;padding:0 9px;border-radius:calc(7px*var(--rs));color:var(--fg2);font:500 13.5px var(--sans);text-decoration:none;transition:background .12s,color .12s}.ds-nv svg{color:var(--fg3);flex:none}.ds-nv:hover{background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--fg)}.ds-nv-on{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}.ds-nv-on svg{color:var(--fg)}.ds-nv em{margin-left:auto;font-style:normal;font-size:12px;font-weight:400;color:var(--fg3)}.ds-nv:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:1px}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Planned time, due, overdue and tag markers on a task or note.",
+      "html": "<span class=\"ds-chip ds-chip-plan\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>2:00</span> <span class=\"ds-chip ds-chip-due\">Fri</span> <span class=\"ds-chip ds-chip-over\">Overdue</span> <span class=\"ds-tag\">#review</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:calc(7px*var(--rs));font:400 12px var(--sans);color:var(--fg2);border:1px solid var(--line)}.ds-chip-plan{color:color-mix(in srgb,var(--accent) 80%,var(--fg));border-color:color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}.ds-chip-due{color:color-mix(in srgb,var(--amber) 80%,var(--fg));border-color:color-mix(in srgb,var(--amber) 28%,transparent)}.ds-chip-over{color:color-mix(in srgb,var(--rose) 85%,var(--fg));border-color:color-mix(in srgb,var(--rose) 32%,transparent)}.ds-tag{color:var(--fg2);background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:calc(6px*var(--rs));padding:1px 7px;font:400 12px var(--sans)}"
+    },
+    {
+      "name": "Task Row",
+      "kind": "custom",
+      "refersTo": "checkbox",
+      "description": "A task with its checkbox. Done fills clay and strikes the title.",
+      "html": "<div class=\"ds-tl\"><span class=\"ds-cb\"></span><span class=\"ds-tt\">Review pull requests</span></div><div class=\"ds-tl ds-done\"><span class=\"ds-cb\"><svg viewBox=\"0 0 16 16\"><path d=\"M4 8.4l2.6 2.6L12 5.6\"/></svg></span><span class=\"ds-tt\">Collect the cohort data</span></div>",
+      "css": ".ds-tl{display:flex;align-items:center;gap:11px;min-height:34px;padding:0 8px;border-radius:calc(8px*var(--rs));font:400 15px var(--sans);color:var(--fg)}.ds-tl:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}.ds-cb{width:17px;height:17px;border-radius:calc(6px*var(--rs));border:1.5px solid var(--fg3);display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s,transform .15s;cursor:pointer}.ds-cb:hover{border-color:var(--accent)}.ds-cb:active{transform:scale(.88)}.ds-cb svg{width:11px;height:11px;fill:none;stroke:var(--accent-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ds-done .ds-cb{background:var(--accent);border-color:var(--accent)}.ds-done .ds-tt{color:var(--fg3);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--fg3) 60%,transparent)}"
+    },
+    {
+      "name": "Now Card",
+      "kind": "card",
+      "refersTo": "now-card",
+      "description": "Where the day stands: status, next item, the primary action and the day as a ribbon.",
+      "html": "<div class=\"ds-nowc\"><div class=\"ds-nowc-r1\"><div class=\"ds-nowc-st\"><i></i>Free until 2:00</div><div class=\"ds-nowc-nx\">Next <b>Review pull requests</b> in 2h 40m</div></div><div class=\"ds-rib\"><div class=\"ds-rib-trk\"></div><div class=\"ds-rib-sg\" style=\"left:12%;width:8%;--c:var(--accent);opacity:.38\"></div><div class=\"ds-rib-sg\" style=\"left:50%;width:6%;--c:var(--accent)\"></div><div class=\"ds-rib-sg\" style=\"left:66%;width:9%;--c:var(--sky)\"></div><div class=\"ds-rib-nw\" style=\"left:28%\"></div></div></div>",
+      "css": ".ds-nowc{border:1px solid var(--line);border-radius:calc(14px*var(--rs));background:color-mix(in srgb,var(--raise) 70%,transparent);padding:14px 16px 12px;font:13.5px/1.5 var(--sans);color:var(--fg)}.ds-nowc-r1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ds-nowc-st{font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}.ds-nowc-st i{width:8px;height:8px;border-radius:50%;background:var(--mint)}.ds-nowc-nx{color:var(--fg2)}.ds-nowc-nx b{color:var(--fg);font-weight:500}.ds-rib{position:relative;height:20px;margin-top:14px}.ds-rib-trk{position:absolute;left:0;right:0;top:5px;height:8px;border-radius:calc(4px*var(--rs));background:color-mix(in srgb,var(--fg) 6%,transparent)}.ds-rib-sg{position:absolute;top:5px;height:8px;border-radius:calc(4px*var(--rs));background:color-mix(in srgb,var(--c) 70%,var(--panel));transition:transform .15s}.ds-rib-sg:hover{transform:scaleY(1.6)}.ds-rib-nw{position:absolute;top:0;width:2px;height:18px;border-radius:calc(1px*var(--rs));background:var(--now);margin-left:-1px}"
+    },
+    {
+      "name": "Capture Island",
+      "kind": "input",
+      "refersTo": "capture-island",
+      "description": "The floating capture field. The only translucent surface; widens and takes a clay halo on focus.",
+      "html": "<form class=\"ds-island\"><div class=\"ds-irow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg><input placeholder=\"Capture a thought\" aria-label=\"Capture a thought\"><span class=\"ds-kbd\">C</span></div></form>",
+      "css": ".ds-island{width:min(540px,100%);border-radius:calc(15px*var(--rs));background:var(--island);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line2);box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}.ds-island:focus-within{border-color:color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}.ds-irow{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px 0 14px;color:var(--fg3)}.ds-irow input{flex:1;min-width:0;background:none;border:0;outline:0;font:15px var(--sans);color:var(--fg);caret-color:var(--accent)}.ds-irow input::placeholder{color:var(--fg3)}.ds-kbd{font:500 11px var(--mono);color:var(--fg3);border:1px solid var(--line2);border-radius:calc(5px*var(--rs));min-width:18px;height:18px;padding:0 4px;display:inline-grid;place-items:center}"
+    },
+    {
+      "name": "Time Block",
+      "kind": "custom",
+      "refersTo": "time-block",
+      "description": "A scheduled item on the hour grid. Clay for planned tasks, dusty blue for calendar events.",
+      "html": "<div class=\"ds-blk\" style=\"--c:var(--accent)\" tabindex=\"0\"><b>Review pull requests</b><span>2:00 to 2:45</span></div><div class=\"ds-blk\" style=\"--c:var(--sky);margin-top:6px\"><b>Calendar event</b><span>3:00 to 3:30</span></div>",
+      "css": ".ds-blk{border-radius:calc(7px*var(--rs));padding:3px 8px;font:12px/17px var(--sans);display:flex;flex-wrap:wrap;column-gap:8px;min-height:36px;align-content:flex-start;background:color-mix(in srgb,var(--c) 15%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);color:color-mix(in srgb,var(--c) 62%,var(--fg));transition:box-shadow .15s}.ds-blk b{font-weight:500;color:color-mix(in srgb,var(--c) 35%,var(--fg))}.ds-blk:hover{box-shadow:0 6px 16px -8px color-mix(in srgb,var(--c) 60%,transparent)}.ds-blk:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:1px}"
+    },
+    {
+      "name": "Key Cap",
+      "kind": "custom",
+      "refersTo": "kbd",
+      "description": "Shortcut hint shown beside any action that has a key. Hidden where there is no hover.",
+      "html": "<span class=\"ds-kbd\">J</span> <span class=\"ds-kbd\">K</span> <span class=\"ds-kbd\">esc</span>",
+      "css": ".ds-kbd{font:500 11px var(--mono);color:var(--fg3);border:1px solid var(--line2);border-radius:calc(5px*var(--rs));min-width:18px;height:18px;padding:0 4px;display:inline-grid;place-items:center}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Inverted confirmation above the island with an inline undo.",
+      "html": "<div class=\"ds-toast\">Filed as a task <button>Undo</button></div>",
+      "css": ".ds-toast{display:inline-flex;gap:12px;align-items:center;background:var(--fg);color:var(--panel);border-radius:calc(10px*var(--rs));padding:7px 8px 7px 13px;font:500 13.5px var(--sans);box-shadow:var(--shadow);white-space:nowrap}.ds-toast button{font:inherit;color:inherit;border:0;padding:2px 8px;border-radius:calc(6px*var(--rs));background:color-mix(in srgb,var(--panel) 14%,transparent);cursor:pointer}.ds-toast button:hover{background:color-mix(in srgb,var(--panel) 24%,transparent)}.ds-toast button:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kiln",
+    "overview": "Productivity is a warm, quiet workspace. The window is dark fired clay: a near-black chrome holds the navigation, and one inset panel holds everything the person reads or writes. Ink is cream, never white. A single clay accent marks the one primary action, keyboard focus and time that has been planned. The world is dark by default. Light mode is the same world on warm paper with a deeper clay, switched by the system setting or by a saved choice.\n\nThe system is dense but calm. The base interface size is 13.5px, writing is 15px, and the largest type on any screen is a 30px title. Structure comes from tone steps and hairline warm borders, not from boxes and rules. Colour outside the clay accent always carries meaning: coral is the present moment, dusty blue is a calendar event, amber is a date, rose is overdue, sage is free time.\n\nThe app is keyboard-first, so key hints are part of the visual language. Small outlined key caps in Geist Mono sit inside buttons, the search field and the capture island, and they disappear on touch devices.",
+    "keyCharacteristics": [
+      "Two tones of structure: chrome for the frame, one inset panel for all content.",
+      "One clay accent, used for the primary action, focus, links and planned time.",
+      "One family, Hanken Grotesk, in three weights (400, 500, 600). Geist Mono for keys, timers and code.",
+      "Every radius is a base step multiplied by 1.15.",
+      "Tints are made by mixing a colour into the panel or the ink, not by adding new swatches.",
+      "Motion is short and uses one easing curve. It stops entirely when reduced motion is requested."
+    ],
+    "rules": [
+      {
+        "name": "The One Clay Rule",
+        "body": "Clay is the only action colour. Each view has at most one filled clay button, and it is the next thing to do.",
+        "section": "colors"
+      },
+      {
+        "name": "The Coral Is Now Rule",
+        "body": "Coral never decorates and never signals state. If it is on screen it is pointing at the current time or today's date.",
+        "section": "colors"
+      },
+      {
+        "name": "The Diluted Hue Rule",
+        "body": "Semantic hues never appear as flat fills. A time block is 15% of its hue mixed into the panel, with a border at 30% of the hue and text mixed from the hue and the ink. Chips and tokens follow the same recipe at 10 to 13% for the fill and about 30% for the border.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Wash Rule",
+        "body": "Hover and selected states on rows are a transparent wash of the ink (3.5 to 8%), so they work unchanged in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Weights Rule",
+        "body": "400 for reading, 500 for anything that can be pressed or scanned, 600 for titles and headings. Nothing heavier.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Literal Rule",
+        "body": "Geist Mono appears only on key caps, running timers, capture syntax and code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floating Only Rule",
+        "body": "A surface gets the float shadow only if it sits above the panel and can be dismissed or moved. Cards and rows inside the panel are flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Glow Rule",
+        "body": "The clay glow belongs to the top of the panel and responds to focus mode. It is not repeated on cards, buttons or other regions.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put all content inside the panel and keep the chrome for navigation only.",
+      "Do use the clay accent for the single next action in a view, and the secondary button for everything else.",
+      "Do build new tints by mixing an existing token into `panel` or `fg` with `color-mix`, following the Diluted Hue and Ink Wash rules.",
+      "Do multiply every radius by the 1.15 scale and pick from the existing steps.",
+      "Do show a key cap beside any action that has a shortcut, and hide it where there is no hover.",
+      "Do keep group labels in sentence case at 12px medium in Ink 3.",
+      "Do define every colour for both themes. Dark is the default and light must pass the same contrast.",
+      "Do keep Ink 3 for text at 11px and above on `panel`, `chrome` or `raise` only, where it holds at least 4.7:1 in both themes."
+    ],
+    "donts": [
+      "Don't introduce a second action colour or a second filled clay button in the same view.",
+      "Don't use coral for errors, alerts, badges or emphasis. It means now.",
+      "Don't use sky, mint, rose or amber as flat fills or as decoration without meaning.",
+      "Don't add shadows to cards, rows or buttons inside the panel.",
+      "Don't repeat the clay glow or add other gradients.",
+      "Don't add a second translucent surface. The capture island is the only one.",
+      "Don't use font weights above 600, or a second sans family.",
+      "Don't use Geist Mono for labels, headings or body text.",
+      "Don't use pure black, pure white or cool greys. Every neutral is warm."
+    ]
+  }
+}

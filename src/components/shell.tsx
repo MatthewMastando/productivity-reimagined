@@ -29,6 +29,7 @@ import {
   Sun,
 } from "lucide-react";
 import { addDays, dateInTz, dueLabel, fmtHour, fmtMin, formatShortDate, weekStart } from "@/lib/dates";
+import { attempt } from "@/lib/attempt";
 import { parseCapture } from "@/services/parse-capture";
 import {
   captureAction,
@@ -85,6 +86,8 @@ type Ctx = {
   toast: (msg: string, undo?: () => void) => void;
   startFocus: (taskId?: string) => void;
   bumpInbox: (by: number) => void;
+  /** Run a server action. If it fails, say so and reload what the server has; `onFail` undoes local changes. */
+  act: (fn: () => Promise<unknown>, onFail?: () => void) => void;
 };
 const ShellCtx = createContext<Ctx | null>(null);
 export function useShell(): Ctx {
@@ -194,6 +197,18 @@ export function Shell({
     toastTimer.current = setTimeout(() => setToastOn(false), 3800);
   }, []);
 
+  const act = useCallback(
+    (fn: () => Promise<unknown>, onFail?: () => void) =>
+      startTransition(() =>
+        attempt(fn, () => {
+          onFail?.();
+          toast("That did not save. Check your connection and try again.");
+          router.refresh();
+        }),
+      ),
+    [toast, router],
+  );
+
   const today = now ? localYmd(now) : data.today;
   const nowHour = now ? now.getHours() + now.getMinutes() / 60 : null;
 
@@ -235,14 +250,14 @@ export function Shell({
       if (!t) return;
       const done = !t.done;
       setTasks((ts) => ts.map((x) => (x.id === id ? { ...x, done, completedAt: done ? new Date().toISOString() : null } : x)));
-      startTransition(() => toggleTaskAction(id, done));
+      act(() => toggleTaskAction(id, done));
       if (done)
         toast("Task completed", () => {
           setTasks((ts) => ts.map((x) => (x.id === id ? { ...x, done: false, completedAt: null } : x)));
-          startTransition(() => toggleTaskAction(id, false));
+          act(() => toggleTaskAction(id, false));
         });
     },
-    [toast],
+    [toast, act],
   );
 
   const plan = useCallback(
@@ -257,14 +272,14 @@ export function Shell({
       const end = e.toISOString();
       setBlocks((bs) => [...bs.filter((b) => b.taskId !== id), { id: `tmp-${id}`, taskId: id, start, end }]);
       setFresh(id);
-      startTransition(() => planTaskAction(id, start, end));
+      act(() => planTaskAction(id, start, end));
       const when = day === localYmd(new Date()) ? "" : `${formatShortDate(day)}, `;
       toast(`${t.title} planned for ${when}${fmtHour(hour)}`, () => {
         setBlocks((bs) => [...bs.filter((b) => b.taskId !== id), ...(prev ? [prev] : [])]);
-        startTransition(() => (prev ? planTaskAction(id, prev.start, prev.end) : unplanTaskAction(id)));
+        act(() => (prev ? planTaskAction(id, prev.start, prev.end) : unplanTaskAction(id)));
       });
     },
-    [toast],
+    [toast, act],
   );
 
   const unplan = useCallback(
@@ -272,13 +287,13 @@ export function Shell({
       const prev = blocksRef.current.find((b) => b.taskId === id);
       if (!prev) return;
       setBlocks((bs) => bs.filter((b) => b.taskId !== id));
-      startTransition(() => unplanTaskAction(id));
+      act(() => unplanTaskAction(id));
       toast("Moved back to unscheduled", () => {
         setBlocks((bs) => [...bs, prev]);
-        startTransition(() => planTaskAction(id, prev.start, prev.end));
+        act(() => planTaskAction(id, prev.start, prev.end));
       });
     },
-    [toast],
+    [toast, act],
   );
 
   /* Drag a task onto the schedule. */
@@ -388,11 +403,8 @@ export function Shell({
   }, []);
 
   const newNote = useCallback(() => {
-    startTransition(async () => {
-      const id = await createNoteAction();
-      router.push(`/notes/${id}`);
-    });
-  }, [router]);
+    act(async () => router.push(`/notes/${await createNoteAction()}`));
+  }, [router, act]);
 
   /* Keyboard */
   useEffect(() => {
@@ -430,7 +442,7 @@ export function Shell({
       const p = parseCapture(raw);
       if (!p.text) return;
       const asTask = direct && p.kind === "task";
-      startTransition(() => captureAction(raw, asTask));
+      act(() => captureAction(raw, asTask), () => !asTask && setInboxDelta((n) => n - 1));
       if (asTask) {
         toast(`Task added${p.date ? `, due ${dueLabel(p.date, today)}` : ""}`);
         setBump("tasks");
@@ -441,7 +453,7 @@ export function Shell({
       }
       setTimeout(() => setBump(null), 700);
     },
-    [toast, today],
+    [toast, today, act],
   );
 
   const bumpInbox = useCallback((by: number) => setInboxDelta((n) => n + by), []);
@@ -451,8 +463,8 @@ export function Shell({
   const drop = useMemo(() => (dDay && dAt != null ? { day: dDay, at: dAt, dur: dDur } : null), [dDay, dAt, dDur]);
 
   const ctx = useMemo<Ctx>(
-    () => ({ today, now, tasks, blocks, events: data.events, notes: data.notes, folders: data.folders, tags: data.tags, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox }),
-    [today, now, tasks, blocks, data.events, data.notes, data.folders, data.tags, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox],
+    () => ({ today, now, tasks, blocks, events: data.events, notes: data.notes, folders: data.folders, tags: data.tags, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox, act }),
+    [today, now, tasks, blocks, data.events, data.notes, data.folders, data.tags, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox, act],
   );
   const noteCount = data.notes.filter((n) => !n.isDaily).length;
   const recent = useMemo(() => data.notes.slice(0, 40).map((n) => ({ id: n.id, title: n.title })), [data.notes]);

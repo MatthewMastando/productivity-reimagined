@@ -145,7 +145,8 @@ kbd{font:500 11px var(--mono);color:var(--fg3);border:1px solid var(--line2);bor
 .chip.due{color:color-mix(in srgb,var(--amber) 80%,var(--fg));border-color:color-mix(in srgb,var(--amber) 28%,transparent)}
 .chip.over{color:color-mix(in srgb,var(--rose) 85%,var(--fg));border-color:color-mix(in srgb,var(--rose) 32%,transparent)}
 .chip.was{color:var(--fg3);background:none;border-color:var(--line)}
-.blk.past{opacity:.5}
+.blk.past,.blk.isdone{background:color-mix(in srgb,var(--c) 6%,var(--panel));border-color:var(--line2);color:var(--fg3);box-shadow:none}
+.blk.past b{color:var(--fg2)}.blk.isdone b{color:var(--fg3)}
 .backs{margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
 .backs h3,.grp h3{font-size:12px;font-weight:500;color:var(--fg3);margin-bottom:8px;display:flex;gap:8px}
 .bk{display:flex;gap:12px;align-items:baseline;padding:8px 10px;margin:0 -10px;border-radius:calc(8px*var(--rs));width:calc(100% + 20px);text-align:left}
@@ -202,7 +203,7 @@ kbd{font:500 11px var(--mono);color:var(--fg3);border:1px solid var(--line2);bor
 .blk.task{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .blk.task:hover{box-shadow:0 6px 16px -8px color-mix(in srgb,var(--c) 60%,transparent)}
 .blk.sm{padding-block:0;flex-wrap:nowrap;align-items:center;z-index:1}.blk.sm span{display:none}
-.blk.isdone{opacity:.5}.blk.isdone b{text-decoration:line-through}
+.blk.isdone b{text-decoration:line-through}
 .blk.fresh{animation:pop .4s var(--ease)}
 @keyframes pop{from{transform:scale(.94);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}}
 .nowl{position:absolute;left:58px;right:0;border-top:1.5px solid var(--now);z-index:3;pointer-events:none}
@@ -296,7 +297,7 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none} body.dr
 .body ul[data-type="taskList"] li[data-checked="true"]>div{color:var(--fg3)}
 .body li p{margin:0 0 4px}
 .body blockquote{border:1px solid var(--line);background:var(--raise);border-radius:calc(8px*var(--rs));padding:10px 14px 1px;margin:0 0 12px}
-.body code{font:13.5px var(--mono);background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:5px;padding:1px 5px}
+.body code{font:13.5px var(--mono);background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:calc(5px*var(--rs));padding:1px 5px}
 .body pre{background:var(--raise);border:1px solid var(--line);border-radius:calc(8px*var(--rs));padding:12px 14px;margin:0 0 12px;overflow-x:auto}
 .body pre code{background:none;padding:0}
 .body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}

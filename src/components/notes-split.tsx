@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useTransition, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { createNoteAction } from "@/app/(app)/actions";
 import { relTime } from "@/lib/dates";
@@ -49,7 +49,7 @@ export function NotesSplit({ children }: { children: ReactNode }) {
 
 export function NotesEmpty() {
   const router = useRouter();
-  const [busy, startTransition] = useTransition();
+  const { act } = useShell();
   return (
     <div className="empty">
       <b>No notes yet</b>
@@ -57,8 +57,7 @@ export function NotesEmpty() {
       <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
         <button
           className="btn pri"
-          disabled={busy}
-          onClick={() => startTransition(async () => router.push(`/notes/${await createNoteAction()}`))}
+          onClick={() => act(async () => router.push(`/notes/${await createNoteAction()}`))}
         >
           <Plus size={14} strokeWidth={1.8} />
           New note

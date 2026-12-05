@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, Folder, Link2, Trash2 } from "lucide-react";
 import { openLinkAction, restoreNoteAction, saveNoteAction, trashNoteAction } from "@/app/(app)/actions";
 import { dateInTz, fmtHour, fmtMin, relTime } from "@/lib/dates";
@@ -28,8 +28,7 @@ const drafts = new Map<string, { title?: string; bodyMd?: string; savedAt?: stri
 
 export function NoteView({ note, today: isToday }: { note: NoteData; today?: boolean }) {
   const router = useRouter();
-  const { tasks, folders, today, now, toast, planned } = useShell();
-  const [, startTransition] = useTransition();
+  const { tasks, folders, today, now, toast, planned, act } = useShell();
 
   const [first] = useState(() => {
     const d = drafts.get(note.id);
@@ -86,21 +85,21 @@ export function NoteView({ note, today: isToday }: { note: NoteData; today?: boo
 
   const openLink = useCallback(
     (title: string) => {
-      startTransition(async () => {
+      act(async () => {
         await flush();
         router.push(`/notes/${await openLinkAction(title)}`);
       });
     },
-    [flush, router],
+    [flush, router, act],
   );
 
   const trash = () => {
-    startTransition(async () => {
+    act(async () => {
       await trashNoteAction(note.id);
       router.push("/notes");
     });
     toast("Note moved to trash", () => {
-      startTransition(async () => {
+      act(async () => {
         await restoreNoteAction(note.id);
         router.push(`/notes/${note.id}`);
       });
