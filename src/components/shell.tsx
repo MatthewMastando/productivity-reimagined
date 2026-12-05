@@ -786,7 +786,7 @@ export function Block({ item, fresh, past }: { item: DayItem; fresh?: boolean; p
   if (e <= s) return null;
   return (
     <div
-      className={`blk${item.taskId ? " task" : ""}${item.done ? " isdone" : ""}${fresh ? " fresh" : ""}${e - s < 0.5 ? " sm" : ""}${past && !item.done ? " past" : ""}`}
+      className={`blk${item.taskId ? " task" : ""}${item.done ? " isdone" : ""}${fresh ? " fresh" : ""}${e - s < 0.5 ? " sm" : ""}${past && !item.done ? " past" : ""}${(item.cols ?? 1) > 1 ? " split" : ""}`}
       data-drag={item.taskId}
       title={`${item.title}, ${fmtHour(item.s)} to ${fmtHour(item.e)}`}
       style={{ top: (s - H0) * HH + 1, height: Math.max(20, (e - s) * HH - 2), ["--c" as string]: `var(--${item.c})`, ["--col" as string]: item.col ?? 0, ["--cols" as string]: item.cols ?? 1 }}

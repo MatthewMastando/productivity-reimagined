@@ -15,7 +15,7 @@ Unresolved: Google Calendar events are not connected yet (week 4 to 5); the sche
 
 THESIS: The day is one surface: the note you are writing, the schedule beside it, and a capture island that is always one key away. It refuses the category default of three fixed panes with a toolbar, and of a separate "new item" form.
 
-OWN-WORLD: Kiln. Warm near-black chrome (#13100e) with one inset panel (#1b1714) holding all content; cream ink (#f4ece3); a single clay accent (#eba05a) for the primary action, focus and planned time; sage and dusty blue reserved for calendar colours; a hot coral (#ff7a59) only for "now". Hanken Grotesk throughout, Geist Mono for keys and timers. Soft radii (about 1.15x), hairline warm borders, no decoration. Light mode is the same world on warm paper (#fbf8f4) with a deeper clay (#b8611f).
+OWN-WORLD: Kiln. Warm near-black chrome (#13100e) with one inset panel (#1b1714) holding all content; cream ink (#f4ece3); a single clay accent (#eba05a) for the primary action, focus and planned time; sage and dusty blue reserved for calendar colours; a hot coral (#ff7a59) only for "now". Hanken Grotesk throughout, Geist Mono for keys and timers. Soft radii (about 1.15x), hairline warm borders, no decoration. Light mode is the same world on warm paper (#fbf8f4) with a deeper clay (#a35218; deepened from the first pick, #b8611f, so clay text and the primary button pass contrast on paper).
 
 STORY: Matt sees where the day stands, writes in the daily note, and plans by dragging a task onto a time. He captures with C from anywhere, sorts the Inbox with single keys, and starts a focus session with F.
 

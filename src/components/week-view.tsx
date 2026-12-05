@@ -33,7 +33,9 @@ export function WeekView() {
         <div className="wlines">
           <HourLines />
         </div>
-        <div />
+        <div className="wgut">
+          <HourLines />
+        </div>
         {days.map((d) => (
           <div key={d} className={`wc${d === today ? " tod" : ""}`} data-day={d}>
             {itemsFor(d).map((it) => (

@@ -315,7 +315,7 @@ Controls are small, flat and quiet. They gain a wash on hover and never move, ex
 ### Cards / Containers
 - **Now card:** the only card. 16.1px corners, a hairline border, Raise at 70% over the panel, padding 14px 16px 12px. The first row holds a status dot (sage when free, clay when busy), a 15px semibold status, the next item and the primary button. Below it sits the day ribbon.
 - **Day ribbon:** an 8px track in a 6% ink wash from 8 AM to 8 PM. Segments take their hue mixed 70% into the panel. A 2px by 18px coral marker shows now. Four 11px labels sit beneath.
-- **List rows:** flat, with an ink wash on hover. A selected Inbox row takes Raise and a strong hairline border and reveals its actions.
+- **List rows:** flat, with an ink wash on hover. A selected Inbox row takes Raise and a strong hairline border and reveals its actions as an overlay at the right of the row, so the row never changes height while moving through the list.
 - **Shadow Strategy:** none inside the panel. See Elevation & Depth.
 
 ### Inputs / Fields
@@ -331,7 +331,7 @@ Controls are small, flat and quiet. They gain a wash on hover and never move, ex
 
 ### Schedule
 - **Hour grid:** hairline hour lines with 11px right-aligned labels in a 58px gutter.
-- **Time block:** 8.05px corners, 12px text, built by the Diluted Hue Rule from its own hue. Task blocks are clay and draggable. Event blocks are dusty blue. Overlapping blocks share the width in columns with a 2px gap. Done blocks are struck through. Past blocks recede.
+- **Time block:** 8.05px corners, 12px text, built by the Diluted Hue Rule from its own hue. Task blocks are clay and draggable. Event blocks are dusty blue. Overlapping blocks share the width in columns with a 2px gap. In the week view a block that shares its column shows its title only. Done blocks are struck through. Past blocks recede.
 - **Now line:** 1.5px coral with an 8px dot and a semibold 11px time label.
 - **Drop target:** a dashed clay outline with a 12% clay fill and the target time in clay.
 
