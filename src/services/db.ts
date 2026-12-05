@@ -8,7 +8,7 @@ export type Db = SupabaseClient<Database>;
 export class ServiceError extends Error {
   constructor(
     message: string,
-    readonly code: "not_found" | "invalid" | "db" | "not_configured" = "db",
+    readonly code: "not_found" | "invalid" | "db" | "not_configured" | "auth" | "conflict" = "db",
   ) {
     super(message);
     this.name = "ServiceError";

@@ -323,6 +323,7 @@ a.nv,a.ni,a.bk,a.pill{text-decoration:none}
 .keysrow span{display:flex;gap:5px;align-items:center}
 .wc .drop{left:3px;right:4px}
 .tl .grip{width:14px;height:14px;flex:none}
+.bar .gcal{margin-left:auto;font-size:12px;font-weight:400;white-space:nowrap}.bar .btn.gcal{font-weight:500}
 .rail.list{width:264px}.rail.list>*{min-width:263px}
 .rail.list .uns{flex:1;overflow:auto;border-top:0}
 .gscroll[hidden]{display:none}

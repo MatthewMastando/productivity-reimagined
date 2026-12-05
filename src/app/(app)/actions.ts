@@ -49,6 +49,12 @@ export async function planTaskAction(taskId: string, start: string, end: string)
   refresh();
 }
 
+export async function disconnectCalendarAction() {
+  const { services } = await getServices();
+  await services.sources.disconnectGoogle();
+  refresh();
+}
+
 export async function unplanTaskAction(taskId: string) {
   const { services } = await getServices();
   await services.calendar.unplanTask(taskId);

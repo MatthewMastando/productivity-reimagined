@@ -38,7 +38,9 @@ import {
   searchNotesAction,
   toggleTaskAction,
   unplanTaskAction,
+  disconnectCalendarAction,
 } from "@/app/(app)/actions";
+import { connectGoogleCalendar } from "@/lib/supabase/connect-google";
 
 export type TaskLite = {
   id: string;
@@ -62,6 +64,8 @@ export type ShellData = {
   notes: NoteLite[];
   folders: { id: string; name: string }[];
   tags: { name: string; noteIds: string[] }[];
+  /** Google Calendar: off when this deployment has no Google settings. */
+  calendar: "off" | "none" | "connected" | "reconnect" | "error";
 };
 /** One thing on a day's schedule, in local hours. */
 export type DayItem = { key: string; title: string; s: number; e: number; c: string; taskId?: string; done?: boolean; col?: number; cols?: number };
@@ -75,6 +79,7 @@ type Ctx = {
   notes: NoteLite[];
   folders: ShellData["folders"];
   tags: ShellData["tags"];
+  calendar: ShellData["calendar"];
   planned: Map<string, BlockLite>;
   /** Today's schedule. Empty until the browser clock is known. */
   dayItems: DayItem[];
@@ -463,8 +468,8 @@ export function Shell({
   const drop = useMemo(() => (dDay && dAt != null ? { day: dDay, at: dAt, dur: dDur } : null), [dDay, dAt, dDur]);
 
   const ctx = useMemo<Ctx>(
-    () => ({ today, now, tasks, blocks, events: data.events, notes: data.notes, folders: data.folders, tags: data.tags, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox, act }),
-    [today, now, tasks, blocks, data.events, data.notes, data.folders, data.tags, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox, act],
+    () => ({ today, now, tasks, blocks, events: data.events, notes: data.notes, folders: data.folders, tags: data.tags, calendar: data.calendar, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox, act }),
+    [today, now, tasks, blocks, data.events, data.notes, data.folders, data.tags, data.calendar, planned, dayItems, itemsFor, drop, nowHour, toggleTask, toast, startFocus, bumpInbox, act],
   );
   const noteCount = data.notes.filter((n) => !n.isDaily).length;
   const recent = useMemo(() => data.notes.slice(0, 40).map((n) => ({ id: n.id, title: n.title })), [data.notes]);
@@ -605,6 +610,11 @@ export function Shell({
             { label: "New note", run: newNote },
             { label: "Start focus", run: () => startFocus() },
             { label: "Switch theme", run: toggleTheme },
+            ...(data.calendar === "none" || data.calendar === "reconnect"
+              ? [{ label: "Connect Google Calendar", run: () => void connectGoogleCalendar() }]
+              : data.calendar === "off"
+                ? []
+                : [{ label: "Disconnect Google Calendar", run: () => act(async () => { await disconnectCalendarAction(); toast("Google Calendar disconnected"); }) }]),
             { label: "Sign out", run: () => startTransition(() => signOut()) },
           ]}
           onCapture={(q) => onCapture(q, false)}
@@ -810,7 +820,7 @@ export function DropSlot({ day }: { day: string }) {
 
 /** Today's schedule with the unscheduled tasks under it. On the calendar, just the tasks. */
 function Rail({ fresh, unsOver, listOnly }: { fresh: string | null; unsOver: boolean; listOnly: boolean }) {
-  const { tasks, planned, dayItems, nowHour, today } = useShell();
+  const { tasks, planned, dayItems, nowHour, today, calendar } = useShell();
   const scroller = useRef<HTMLDivElement>(null);
   const didScroll = useRef(false);
   useEffect(() => {
@@ -824,6 +834,13 @@ function Rail({ fresh, unsOver, listOnly }: { fresh: string | null; unsOver: boo
     <aside className={`rail${listOnly ? " list" : ""}`} aria-label={listOnly ? "Unscheduled tasks" : "Today's schedule"}>
       <div className="bar" style={{ paddingLeft: 16 }}>
         <div className="crumb">{listOnly ? "Unscheduled" : <>{formatShortDate(today)} <span>Today</span></>}</div>
+        {(calendar === "none" || calendar === "reconnect") && (
+          <button className="btn gcal" onClick={() => void connectGoogleCalendar()} title="Show your Google Calendar here and add planned tasks to it">
+            <Calendar size={13} />
+            {calendar === "none" ? "Connect calendar" : "Reconnect calendar"}
+          </button>
+        )}
+        {calendar === "error" && <span className="gcal dim">Calendar is not responding</span>}
       </div>
       <div className="gscroll" ref={scroller} hidden={listOnly}>
         <div className="hgrid" data-day={today} style={{ height: (H1 - H0) * HH }}>

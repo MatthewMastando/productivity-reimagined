@@ -18,11 +18,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { services, user } = await getServices();
   const today = await getToday();
   const range = { start: new Date(Date.now() - 8 * DAY).toISOString(), end: new Date(Date.now() + 9 * DAY).toISOString() };
-  const [inbox, tasks, blocks, events, folders, tags, notes] = await Promise.all([
+  const [inbox, tasks, cal, folders, tags, notes] = await Promise.all([
     services.capture.listInbox(),
     services.tasks.list(),
-    services.calendar.listTimeBlocks(range),
-    services.calendar.listEvents(range).catch(() => []),
+    services.calendar.load(range),
     services.notes.folders.list(),
     services.notes.listTags(),
     services.notes.list({ limit: 300 }),
@@ -41,8 +40,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       noteId: t.note_id,
       completedAt: t.completed_at,
     })),
-    blocks: blocks.map((b) => ({ id: b.id, taskId: b.task_id, start: b.start_at, end: b.end_at })),
-    events: events.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end, allDay: e.allDay })),
+    blocks: cal.blocks.map((b) => ({ id: b.id, taskId: b.task_id, start: b.start_at, end: b.end_at })),
+    events: cal.events.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end, allDay: e.allDay })),
+    calendar: services.sources.googleAvailable ? cal.state : "off",
     notes: notes.map((n) => ({
       id: n.id,
       title: n.is_daily && n.daily_date ? formatShortDate(n.daily_date) : n.title,
