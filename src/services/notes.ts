@@ -1,5 +1,6 @@
 import { type Db, unwrap, nowIso, ServiceError } from "./db";
 import type { Folder, Note } from "./types";
+import { extractWikiLinks } from "./wiki-links";
 
 export type NoteSummary = Pick<Note, "id" | "title" | "folder_id" | "is_daily" | "daily_date" | "updated_at">;
 const SUMMARY = "id, title, folder_id, is_daily, daily_date, updated_at";
@@ -16,18 +17,17 @@ export function notesService(db: Db) {
       return unwrap(await q.order("updated_at", { ascending: false }).limit(opts.limit ?? 100));
     },
 
-    /** Full-text search over title and body. */
-    async search(query: string, limit = 25): Promise<NoteSummary[]> {
+    /** Search: title matches first (as you type), then full-text matches in the body. */
+    async search(query: string, limit = 20): Promise<NoteSummary[]> {
       const q = query.trim();
       if (!q) return svc.list({ limit });
-      return unwrap(
-        await db
-          .from("notes")
-          .select(SUMMARY)
-          .is("deleted_at", null)
-          .textSearch("search_vector", q, { type: "websearch", config: "english" })
-          .limit(limit),
-      );
+      const pattern = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
+      const [byTitle, byText] = await Promise.all([
+        db.from("notes").select(SUMMARY).is("deleted_at", null).ilike("title", pattern).order("updated_at", { ascending: false }).limit(limit),
+        db.from("notes").select(SUMMARY).is("deleted_at", null).textSearch("search_vector", q, { type: "websearch", config: "english" }).limit(limit),
+      ]);
+      const seen = new Set<string>();
+      return [...unwrap(byTitle), ...unwrap(byText)].filter((n) => !seen.has(n.id) && seen.add(n.id)).slice(0, limit);
     },
 
     async get(id: string): Promise<Note> {
@@ -47,7 +47,7 @@ export function notesService(db: Db) {
     },
 
     async update(id: string, patch: UpdateNoteInput): Promise<Note> {
-      return unwrap(
+      const note = unwrap(
         await db
           .from("notes")
           .update({
@@ -58,6 +58,22 @@ export function notesService(db: Db) {
           .eq("id", id)
           .select("*")
           .single(),
+      );
+      if (patch.bodyMd !== undefined) await svc.syncLinks(id, patch.bodyMd);
+      return note;
+    },
+
+    /** Rebuild this note's outgoing links from the [[Title]] references in its body. */
+    async syncLinks(noteId: string, bodyMd: string): Promise<void> {
+      const titles = extractWikiLinks(bodyMd);
+      unwrap(await db.from("links").delete().eq("from_note_id", noteId).select("from_note_id"));
+      if (!titles.length) return;
+      const candidates = unwrap(await db.from("notes").select("id, title").is("deleted_at", null).limit(2000));
+      const wanted = new Set(titles.map((t) => t.toLowerCase()));
+      const targets = candidates.filter((n) => n.id !== noteId && wanted.has(n.title.trim().toLowerCase()));
+      if (!targets.length) return;
+      unwrap(
+        await db.from("links").insert(targets.map((t) => ({ from_note_id: noteId, to_note_id: t.id }))).select("to_note_id"),
       );
     },
 
@@ -93,6 +109,26 @@ export function notesService(db: Db) {
       unwrap(await db.from("note_tags").insert(tags.map((t) => ({ note_id: noteId, tag_id: t.id }))).select("note_id"));
     },
 
+    async getTags(noteId: string): Promise<string[]> {
+      const rows = unwrap(await db.from("note_tags").select("tag_id").eq("note_id", noteId));
+      if (!rows.length) return [];
+      const tags = unwrap(await db.from("tags").select("name").in("id", rows.map((r) => r.tag_id)).order("name"));
+      return tags.map((t) => t.name);
+    },
+
+    /** Every tag with the ids of the notes that carry it. */
+    async listTags(): Promise<{ name: string; noteIds: string[] }[]> {
+      const [tags, links] = await Promise.all([
+        db.from("tags").select("id, name").order("name"),
+        db.from("note_tags").select("note_id, tag_id"),
+      ]);
+      const byTag = new Map<string, string[]>();
+      for (const l of unwrap(links)) byTag.set(l.tag_id, [...(byTag.get(l.tag_id) ?? []), l.note_id]);
+      return unwrap(tags)
+        .map((t) => ({ name: t.name, noteIds: byTag.get(t.id) ?? [] }))
+        .filter((t) => t.noteIds.length > 0);
+    },
+
     async listBacklinks(noteId: string): Promise<NoteSummary[]> {
       const rows = unwrap(await db.from("links").select("from_note_id").eq("to_note_id", noteId));
       if (!rows.length) return [];
@@ -112,7 +148,9 @@ export function notesService(db: Db) {
       async rename(id: string, name: string): Promise<Folder> {
         return unwrap(await db.from("folders").update({ name: name.trim() }).eq("id", id).select("*").single());
       },
+      /** Soft delete. Notes in the folder move back to "All notes". */
       async trash(id: string): Promise<void> {
+        unwrap(await db.from("notes").update({ folder_id: null }).eq("folder_id", id).select("id"));
         unwrap(await db.from("folders").update({ deleted_at: nowIso() }).eq("id", id).select("id").single());
       },
     },
